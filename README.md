@@ -555,7 +555,7 @@ __R.N.F.08 Adaptabilidad__
 ### 5.1. Diagramas de clases UML
 <br><br>
 <p align="center">
-<img width="2000" height="1000" alt="Captura de pantalla 2026-11-04 115203" src="https://github.com/user-attachments/assets/fccb3119-d10d-4602-b0e2-1b1918154d39" />
+<img width="1584" height="852" alt="Captura de pantalla 2026-12-04 191505" src="https://github.com/user-attachments/assets/e36ed8a9-7040-4281-96e6-883afbce8d37" />
 </p>
 <br><br>
 
@@ -570,7 +570,8 @@ __R.N.F.08 Adaptabilidad__
   &nbsp;&nbsp;&nbsp;&nbsp; Un cliente registrado (José López) desea realiza un pedido de compra de 2 unidades del producto "Taladro" (PROD-101). El sistema comprueba mediante las reglas de negocio que haya stock suficiente en el inventario (hay 10 unidades disponibles). Al validarse correctamente, el sistema crea el objeto "Pedido", genera su "Línea de venta" correspondiente, vincula al cliente y al empleado encargado de procesarlo, y descuenta automáticamente las unidades del "Stock", dejando el pedido en estado "pendiente".
 
   ## 1.2 Diagrama UML
-<img width="1035" height="962" alt="Captura de pantalla 2026-11-04 131343" src="https://github.com/user-attachments/assets/e9cf38d1-1c24-4e1c-90fb-44488a940faa" />
+<img width="940" height="803" alt="Captura de pantalla 2026-12-04 191437" src="https://github.com/user-attachments/assets/0d75615d-38c1-4e3f-97e6-b943a2c71852" />
+
 
 
   
@@ -581,7 +582,8 @@ __R.N.F.08 Adaptabilidad__
   &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comerciazarlas.
 
   ## 2.2 Diagrama UML
-<img width="880" height="917" alt="Captura de pantalla 2026-11-04 131137" src="https://github.com/user-attachments/assets/afaccf2d-e1a8-4b90-a3aa-ce39c7f69b82" />
+<img width="991" height="886" alt="Captura de pantalla 2026-12-04 191421" src="https://github.com/user-attachments/assets/81ee65a2-0aca-4fbc-855d-861eeaf82539" />
+
 
 
 ## 6. Matrices de trazabilidad
