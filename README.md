@@ -635,6 +635,20 @@ __R.N.F.08 Adaptabilidad__
 ## 7. Modelo relacional en 3FN
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+| Relacion | Clave Primaria   | Atributos  | RestricciónX  | Entidad2 ...   | 
+|:-------|:-------|:-------|:-------|:-------|
+| Productos | productoID |  nombre,precio,peso,descripcion |        |        |
+| Categorias | categoriaID | nombreCategoria,descripcion |        |        |
+| Almacenes | almacenID | nombre,direccion,zona,pasillo |        |        |
+| Pedidos | pedidoID | fechaRealizacion,fechaEnvio,direccionEntrega,estado |        |        |
+| Usuarios | usuarioID | email,nombre,contraseña |        |        |
+| LineasCompra | lineaCompraID | precioTotal,cantidadProductos,precioUnitario |        | X      |
+| TRIG-3 |        | X      |        | X      |
+| TRIG-4 |        |        | X      |        |
+| CONST-1 |        |        |        |        |
+| CONST-2 | X      | X      |        | X      |
+| CONST-3 |        | X      |        | X      |
+| CONST-4 |        |        | X      |        |
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
