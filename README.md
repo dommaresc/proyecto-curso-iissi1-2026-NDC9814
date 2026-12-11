@@ -653,14 +653,11 @@ __R.N.F.08 Adaptabilidad__
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
 - si se identificaron jerarquías en el MC.
+  
 Para transformar la jerarquía de Usuario se ha elegido la estrategia de crear una relación por cada clase, tanto para la superclase como para las subclases.
-
 En Usuarios se almacenan los atributos comunes, como el nombre, el email y la contraseña. En Clientes, Empleados y Proveedores se almacenan únicamente sus atributos específicos.
-
 Las subclases utilizan usuarioID como clave primaria y, a su vez, como clave foránea hacia Usuarios.
-
 Se ha elegido esta estrategia para evitar repetir los datos comunes en distintas tablas y evitar valores nulos innecesarios.
-
 Además, será necesario establecer restricciones que garanticen que un usuario no pueda pertenecer a varios tipos de usuario al mismo tiempo, tal y como establece la regla de negocio RN.02.
 
 
