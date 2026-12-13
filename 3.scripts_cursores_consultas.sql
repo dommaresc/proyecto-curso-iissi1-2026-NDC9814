@@ -1,63 +1,63 @@
-USE SmartStorage;
+-- 1. Consultar identificador de la categoria Herramientas
+SELECT id, nombre
+FROM categorias
+WHERE nombre = 'Herramientas';
 
--- Consultar los productos de una categoria
+-- 2. Consultar los productos con stock bajo
+SELECT productoId, almacenId, cantidadDisponible, cantidadMinima
+FROM stock
+WHERE cantidadDisponible <= cantidadMinima;
 
-SELECT Productos.nombre, Productos.precio
-FROM Productos
-JOIN Categorias
-ON Productos.categoriaID = Categorias.categoriaID
-WHERE Categorias.nombreCategoria = 'Herramientas';
-
-
--- Consultar el stock de un producto
-
-SELECT productoID, almacenID,
-       calcularStock(productoID, almacenID) AS cantidadDisponible
-FROM Stock
-WHERE productoID = 'PROD-101';
-
-
--- Consultar los productos con stock bajo
-
-SELECT productoID, almacenID
-FROM Stock
-WHERE calcularStock(productoID, almacenID) < cantidadMinima;
-
-
--- Consultar los pedidos pendientes
-
-SELECT pedidoID, fechaRealizacion, clienteID
-FROM Pedidos
+-- 3. Consultar pedidos pendientes
+SELECT id, fechaRealizacion, clienteId
+FROM pedidos
 WHERE estado = 'Pendiente';
 
+-- 4. Consultar los productos de Herramientas de menor a mayor precio
+SELECT productos.codigo, productos.nombre, productos.precio
+FROM productos, categorias
+WHERE productos.categoriaId = categorias.id AND categorias.nombre = 'Herramientas'
+ORDER BY productos.precio ASC;
 
-DELIMITER //
+-- 5. Consultar ubicacion y stock de cada producto del almacen
+SELECT stock.productoId, almacenes.nombre, almacenes.zona,
+		almacenes.pasillo, almacenes.estanteria, stock.cantidadDisponible
+FROM stock, almacenes
+WHERE stock.almacenId = almacenes.id
+ORDER BY stock.productoId, almacenes.nombre;
 
--- Cursor para contar los pedidos pendientes
+-- 6. Contar cuántos pedidos hay en cada estado de mayor a menor
+SELECT estado, COUNT(*) AS numeroPedidos
+FROM pedidos
+GROUP BY estado
+ORDER BY numeroPedidos DESC;
 
-CREATE PROCEDURE contarPedidosPendientes()
-BEGIN
-    DECLARE fin INT DEFAULT 0;
-    DECLARE pedido INT;
-    DECLARE total INT DEFAULT 0;
+-- 7. Consultar el precio mínimo, máximo y medio de cada categoría de productos
+SELECT categorias.nombre, MIN(precio) AS precioMinimo,
+		MAX(precio) AS precioMaximo, AVG(precio) AS precioMedio
+FROM productos, categorias
+WHERE productos.categoriaId = categorias.id
+GROUP BY categorias.nombre;
 
-    DECLARE cursorPedidos CURSOR FOR
-        SELECT pedidoID FROM Pedidos
-        WHERE estado = 'Pendiente';
+-- 8. Calcular el importe total de cada pedido con línea de venta
+SELECT pedidoId, SUM(precioTotal) AS importePedido
+FROM lineasventa 
+GROUP BY pedidoId
+ORDER BY importePedido DESC;
 
-    DECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;
+-- 9. Consultar las unidades compradas y el importe total por proveedor
+SELECT proveedorId, SUM(cantidad) AS unidadesCompradas,
+		SUM(precioTotal) AS importeCompras
+FROM lineascompra
+GROUP BY proveedorId
+ORDER BY importeCompras DESC;
 
-    OPEN cursorPedidos;
-
-    WHILE fin = 0 DO
-        FETCH cursorPedidos INTO pedido;
-
-        IF fin = 0 THEN
-            SET total = total + 1;
-        END IF;
-    END WHILE;
-
-    CLOSE cursorPedidos;
+-- 10. Consultar los clientes que han realizado más de un pedido
+SELECT clienteId, COUNT(*) AS numeroPedidos
+FROM pedidos
+GROUP BY clienteId
+HAVING COUNT(*) > 1
+ORDER BY numeroPedidos DESC;
 
     SELECT total;
 END //
