@@ -660,11 +660,8 @@ Las claves alternativas separadas por punto y coma son independientes, mientras 
 
 - si se identificaron jerarquías en el MC.
   
-Para transformar la jerarquía de Usuario se ha elegido la estrategia de crear una relación por cada clase, tanto para la superclase como para las subclases.
-En Usuarios se almacenan los atributos comunes, como el nombre, el email y la contraseña. En Clientes, Empleados y Proveedores se almacenan únicamente sus atributos específicos.
-Las subclases utilizan usuarioID como clave primaria y, a su vez, como clave foránea hacia Usuarios.
-Se ha elegido esta estrategia para evitar repetir los datos comunes en distintas tablas y evitar valores nulos innecesarios.
-Además, será necesario establecer restricciones que garanticen que un usuario no pueda pertenecer a varios tipos de usuario al mismo tiempo, tal y como establece la regla de negocio RN.02.
+Hemos decidido transformar la jerarquía de Usuario en cuatro relaciones, una para la superclase Usuario y otras tres para las subclases Cliente, Empleado y Proveedor.
+En la superclase guardamos los atributos comunes a todos los usuarios, mientras que en las subclases guardamos los atributos propios de cada tipo de usuario. De esta forma evitamos repetir información y tener atributos con valores nulos que no correspondan a determinados usuarios. Cada subclase tiene su propia clave primaria y una clave foránea (usuarioId) que referencia a la clave primaria de Usuario. Esta clave foránea es única y obligatoria, ya que cada cliente, empleado o proveedor debe estar asociado a un único usuario y no puede haber dos registros del mismo tipo asociados al mismo usuario.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
