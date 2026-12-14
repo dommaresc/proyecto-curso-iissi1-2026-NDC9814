@@ -590,42 +590,42 @@ __R.N.F.08 Adaptabilidad__
 
 |       | Entidades  | Asociaciones  | Restricciones  | 
 |:------|:-----------|:-----------|:-----------|
-| R.I.01. Información de Usuario  | Usuario<br>Cliente<br>Empleado  | Especialización Usuario -> Cliente, Empleado, Proveedor  | Correo no nulo y único<br>Cliente y Empleado exclusivos  |
-| R.I.02. Información de Cliente  | Cliente           | Cliente realiza Pedido  | -  |
-| R.I.03. Información de Empleado  | Empleado  | Empleado gestiona Línea_compra<br>Empleado trabaja en Almacén<br>Empleado gestiona Pedido  | DNI único  |
-| R.I.04. Información de Producto  | Producto  | Línea_compra pertenece a Producto<br>Proveedor suministra Producto<br>Producto corresponde a Categoría<br>Producto registra Stock<br>Producto se rellena con Pedido  | ID Producto único<br>Precio Producto >= 0  |
-| R.I.05. Información de Categoría  | Categoría<br>Producto  | Producto corresponde a Categoría  | 1 Categoría por Producto<br>No eliminar categorías con productos activos  |
-| R.I.06. Información de Almacén  | Almacén<br>Ubicación  | Empleado trabaja en Almacén<br>Línea_compra abastece Almacén  | Sin ubicaciones duplicadas en una misma zona  |
-| R.I.07. Información de Stock  | Producto<br>Almacén<br>Stock  | Línea_compra abastece Almacén<br>Producto registra Stock<br>Producto se relaciona con Pedido  | No vender más unidades de las disponibles  |
-| R.I.08. Información de Proveedor  | Producto<br>Proveedor<br>Línea de Compra  | Línea_compra pertenece a Producto<br>Proveedor suministra a Producto  | NIF de Proveedor no nulo  |
-| R.I.09. Información de Pedido  | Cliente<br>Empleado<br>Pedido<br>Línea de Venta  | Cliente realiza Pedido<br>Empleado gestiona Pedido<br>Producto se relaciona con Pedido  | 1 Cliente y 1 Empleado por Pedido<br>1 Línea de Venta<br>Estado con valores permitidos  |
-| R.I.10. Información de Línea de Venta  | Producto<br>Pedido<br>Línea de Venta  | -  | Cantidad y Precio Unitario > 0  |
-| R.I.11. Información de Línea de Compra  | Empleado<br>Producto<br>Almacén<br>Proveedor<br>Línea de Compra  | Empleado gestiona Línea_compra<br>Línea_compra abastece Almacén<br>Línea_compra pertenece a Producto  | Cantidad > 0  |
+| R.I.01. Información de Usuario  | Usuario<br>Cliente<br>Empleado<br>Proveedor  | Especialización Usuario -> Cliente, Empleado, Proveedor  | Nombre de usuario y correo no vacíos y únicos<br>Contraseña no vacía<br>Cliente, Empleado y Proveedor exclusivos  |
+| R.I.02. Información de Cliente  | Cliente           | Cliente realiza Pedido<br>Especialización Usuario -> Cliente  | Teléfono de 9 cifras<br>Dirección obligatoria  |
+| R.I.03. Información de Empleado  | Empleado<br>Almacén  | Empleado gestiona Línea_compra<br>Empleado trabaja en Almacén<br>Empleado gestiona Pedido  | DNI no vacío y único  |
+| R.I.04. Información de Producto  | Producto<br>Categoría<br>Proveedor  | Línea_compra pertenece a Producto<br>Proveedor suministra Producto<br>Producto corresponde a Categoría<br>Producto registra Stock<br>Producto se relaciona con Pedido  | Código y nombre únicos<br>Peso > 0<br>Precio Producto >= 0  |
+| R.I.05. Información de Categoría  | Categoría<br>Producto  | Producto corresponde a Categoría<br>Categoría padre de Categoría  | Nombre único<br>1 Categoría por Producto<br>No eliminar categorías con productos asociados<br>Una categoría no puede ser su propia categoría padre  |
+| R.I.06. Información de Almacén  | Almacén  | Empleado trabaja en Almacén<br>Línea_compra abastece Almacén<br>Producto registra Stock  | Pasillo y estantería > 0  |
+| R.I.07. Información de Stock  | Producto<br>Almacén<br>Stock  | Línea_compra abastece Almacén<br>Producto registra Stock<br>Producto se relaciona con Pedido  | Cantidades disponible y mínima >= 0<br>Un registro por producto y almacén<br>No vender por debajo de la cantidad mínima  |
+| R.I.08. Información de Proveedor  | Producto<br>Proveedor<br>Línea de Compra  | Especialización Usuario -> Proveedor<br>Línea_compra pertenece a Producto<br>Proveedor suministra Producto  | NIF de Proveedor no vacío<br>Teléfono de 9 cifras<br>Plazo de entrega >= 0  |
+| R.I.09. Información de Pedido  | Cliente<br>Empleado<br>Pedido<br>Línea de Venta  | Cliente realiza Pedido<br>Empleado gestiona Pedido<br>Producto se relaciona con Pedido  | 1 Cliente y 1 Empleado por Pedido<br>Al menos 1 Línea de Venta<br>Estado con valores permitidos<br>Fecha de envío >= fecha de realización  |
+| R.I.10. Información de Línea de Venta  | Producto<br>Pedido<br>Línea de Venta<br>Stock  | Producto se relaciona con Pedido  | Cantidad y Precio Unitario > 0<br>Un producto no se repite en el mismo pedido y almacén  |
+| R.I.11. Información de Línea de Compra  | Empleado<br>Producto<br>Almacén<br>Proveedor<br>Línea de Compra  | Empleado gestiona Línea_compra<br>Línea_compra abastece Almacén<br>Línea_compra pertenece a Producto  | Cantidad y precio unitario > 0<br>Precio unitario no modificable  |
 
 
 |       | Entidades  | Asociaciones  | Restricciones  |
 |:------|:-----------|:--------------|:---------------|
-| RF-01. Consultar el catálogo de productos | Producto, Categoría | Producto pertenece a Categoría | Mostrar productos de la categoría seleccionada |
-| RF-02. Registrar productos en el sistema | Producto, Categoría | Producto pertenece a Categoría |Identificador único del producto y categoría obligatoria |
+| RF-01. Consultar el catálogo de productos | Producto, Categoría | Producto pertenece a Categoría | Mostrar código, nombre y precio de los productos de la categoría, de menor a mayor precio |
+| RF-02. Consultar los precios de los productos por categoría | Producto, Categoría | Producto pertenece a Categoría | Precio mínimo, máximo y medio de cada categoría con productos |
 | RF-03. Consultar el stock por producto y almacén | Producto, Almacén, Stock  | Stock relaciona Producto y Almacén | Mostrar las unidades disponibles por almacén |
-| RF-04. Registrar la recepción de mercancías de un proveedor | Línea de Compra, Producto, Proveedor, Empleado, Almacén, Stock  | Proveedor suministra Producto; Empleado gestiona Línea de Compra; Línea de Compra abastece Almacén | Cantidad mayor que 0 y actualización del stock |
-| RF-05. Consultar la ubicación de un producto | Producto, Almacén | Producto se almacena en Almacén | Consultar zona y pasillo del producto |
-| RF-06. Crear pedidos de clientes | Cliente, Empleado, Pedido, Línea de Venta, Producto | Cliente realiza Pedido; Empleado procesa Pedido; Pedido contiene Línea de Venta | El pedido debe tener al menos una línea de venta |
-| RF-07. Validar el stock antes de confirmar una venta | Pedido, Línea de Venta, Producto, Stock, Almacén | Pedido contiene Línea de Venta; Stock relaciona Producto y Almacén | No vender más unidades de las disponibles |
-| RF-08. Validar los productos durante la preparación de un pedido | Pedido, Línea de Venta, Producto | Pedido contiene Línea de Venta; Línea de Venta incluye Producto | Comprobar productos y cantidades del pedido |
-| RF-09. Gestionar el estado de los pedidos | Pedido, Empleado | Empleado procesa Pedido | Solo permitir estados válidos |
-| RF-10. Registrar usuarios y controlar sus tipos | Usuario, Cliente, Empleado | Usuario se especializa en Cliente o Empleado | Email único y tipos de usuario excluyentes |
+| RF-04. Consultar las compras realizadas a cada proveedor | Proveedor, Línea de Compra, Producto | Proveedor suministra Producto; Línea de Compra pertenece a Producto | Unidades compradas e importe total por proveedor |
+| RF-05. Consultar la ubicación de un producto | Producto, Almacén, Stock | Stock relaciona Producto y Almacén | Mostrar almacén, zona, pasillo y estantería del producto |
+| RF-06. Consultar el importe total de los pedidos | Pedido, Línea de Venta | Pedido contiene Línea de Venta | Importe del pedido = suma de los precios totales de sus líneas |
+| RF-07. Consultar los productos con stock bajo | Producto, Almacén, Stock | Stock relaciona Producto y Almacén | Cantidad disponible menor o igual que la cantidad mínima |
+| RF-08. Consultar los pedidos pendientes | Pedido, Cliente | Cliente realiza Pedido | Solo pedidos en estado «Pendiente» |
+| RF-09. Consultar el número de pedidos por estado | Pedido | - | Número de pedidos de cada estado, de mayor a menor |
+| RF-10. Consultar los clientes que han realizado más de un pedido | Cliente, Pedido | Cliente realiza Pedido | Más de un pedido por cliente |
 
 
 |       | Entidades  | Asociaciones  | Restricciones  |
 |:------|:-----------|:--------------|:---------------|
 | R.N.01. Clasificación de productos | Producto, Categoría | Producto pertenece a Categoría | Cada producto tiene una única categoría |
-| R.N.02. Tipos de usuario | Usuario, Cliente, Empleado | Usuario se especializa en Cliente o Empleado | Un usuario no puede ser cliente y empleado a la vez |
+| R.N.02. Tipos de usuario | Usuario, Cliente, Empleado, Proveedor | Usuario se especializa en Cliente, Empleado o Proveedor | Un usuario solo puede ser de un tipo: cliente, empleado o proveedor |
 | R.N.03. Gestión de pedidos | Pedido, Cliente, Empleado | Cliente realiza Pedido; Empleado procesa Pedido | Cada pedido tiene un cliente y un empleado |
 | R.N.04. Contenido de los pedidos | Pedido, Línea de Venta | Pedido contiene Línea de Venta | Al menos una línea de venta por pedido |
 | R.N.05. Cantidades y precios de venta | Línea de Venta, Producto | Línea de Venta incluye Producto | Cantidad y precio unitario mayores que 0 |
 | R.N.06. Precio válido de los productos | Producto | - | Precio del producto mayor o igual que 0 |
-| R.N.07. Disponibilidad de inventario | Stock, Producto, Almacén, Pedido, Línea de Venta | Stock relaciona Producto y Almacén; Pedido contiene Línea de Venta | No confirmar ventas sin stock suficiente |
+| R.N.07. Disponibilidad de inventario | Stock, Producto, Almacén, Pedido, Línea de Venta | Stock relaciona Producto y Almacén; Pedido contiene Línea de Venta | No confirmar ventas que dejen el stock por debajo de la cantidad mínima |
 
 
 -- fin entregable 2 --
