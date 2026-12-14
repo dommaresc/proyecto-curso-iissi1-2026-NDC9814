@@ -1,74 +1,70 @@
-USE SmartStorage;
+-- 1. Comprobar al dar de alta a un empleado si el usuario ya tiene otro perfil
 
 DELIMITER //
-
--- RN.02: Un cliente o proveedor no puede registrarse como empleado
-
-CREATE TRIGGER comprobarEmpleado
-BEFORE INSERT ON Empleados
-FOR EACH ROW
+CREATE OR REPLACE TRIGGER tInsertarEmpleado
+BEFORE INSERT ON empleados FOR EACH ROW
 BEGIN
-    IF EXISTS (
-        SELECT * FROM Clientes
-        WHERE usuarioID = NEW.usuarioID
-    ) OR EXISTS (
-        SELECT * FROM Proveedores
-        WHERE usuarioID = NEW.usuarioID
-    ) THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'El usuario ya tiene otro tipo';
-    END IF;
+	DECLARE numClientes INT;
+	DECLARE numProveedores INT;
+	
+	SET numClientes = (SELECT COUNT(*) FROM clientes WHERE usuarioId = NEW.usuarioId);
+	SET numProveedores = (SELECT COUNT(*) FROM proveedores WHERE usuarioId = NEW.usuarioId);
+	
+	IF (numClientes > 0 OR numProveedores > 0) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El usuario ya es cliente o proveedor';
+	END IF;
 END //
+DELIMITER ;
 
+-- 2. Evitar que una categoria se asigne a sí misma como categoría padre
 
--- RN.07: No se puede vender mas stock del disponible
-
-CREATE TRIGGER comprobarStock
-BEFORE INSERT ON LineasVenta
-FOR EACH ROW
+DELIMITER //
+CREATE OR REPLACE TRIGGER tCategoriaPadre
+BEFORE UPDATE ON categorias FOR EACH ROW
 BEGIN
-    IF NEW.cantidadProductos >
-       calcularStock(NEW.productoID, NEW.almacenID) THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Stock insuficiente';
-    END IF;
+	IF (NEW.categoriaPadre = NEW.id) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Una categoría no puede ser su propia categoría padre';
+	END IF;
 END //
+DELIMITER ;
 
 
--- RN.04: Un pedido debe tener al menos una linea de venta
+-- 3. Impedir que un pedido se quede sin líneas al borrar una línea de venta
 
-CREATE TRIGGER comprobarLineasPedido
-BEFORE DELETE ON LineasVenta
-FOR EACH ROW
+DELIMITER //
+CREATE OR REPLACE TRIGGER tUltimaLinea
+BEFORE DELETE ON lineasventa FOR EACH ROW 
 BEGIN
-    IF (SELECT COUNT(*) FROM LineasVenta
-        WHERE pedidoID = OLD.pedidoID) <= 1 THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'El pedido debe tener al menos una linea';
-    END IF;
+	DECLARE numLineas INT;
+	SET numLineas = (SELECT COUNT(*) FROM lineasventa WHERE pedidoId = OLD.pedidoId);
+	
+	IF (numLineas = 1) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede borrar la última línea del pedido';
+	END IF;
 END //
+DELIMITER ;
 
 
--- Asignar la fecha de envio cuando se envia un pedido
+-- 4. Conservar el precio unitario original de cada compra
 
-CREATE TRIGGER fechaEnvioPedido
-BEFORE UPDATE ON Pedidos
-FOR EACH ROW
+DELIMITER //
+CREATE OR REPLACE TRIGGER tPrecioCompra
+BEFORE UPDATE ON lineascompra FOR EACH ROW 
+BEGIN 
+	IF (NOT(NEW.precioUnitario = OLD.precioUnitario)) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede cambiar el precio de una compra registrada';
+	END IF;
+END //
+DELIMITER ;
+
+-- 5. Completar la fecha de envío si se actualiza el pedido y falta la fecha
+
+DELIMITER //
+CREATE OR REPLACE TRIGGER tFechaEnvio
+BEFORE UPDATE ON pedidos FOR EACH ROW 
 BEGIN
-    IF NEW.estado = 'Enviado' AND NEW.fechaEnvio IS NULL THEN
-        SET NEW.fechaEnvio = SYSDATE();
-    END IF;
+	IF (NEW.estado IN ('Enviado', 'Entregado') AND NEW.fechaEnvio IS NULL) THEN
+		SET NEW.fechaEnvio = SYSDATE();
+	END IF;
 END //
-
-
--- Evitar modificar las lineas de venta registradas
-
-CREATE TRIGGER protegerVenta
-BEFORE UPDATE ON LineasVenta
-FOR EACH ROW
-BEGIN
-    SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'No se puede modificar una venta registrada';
-END //
-
 DELIMITER ;
