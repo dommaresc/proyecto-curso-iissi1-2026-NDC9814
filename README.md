@@ -138,13 +138,13 @@
 
 ### 4.1. Requisitos funcionales
 
-#### ·RF-01. Consultar el catálogo de productos
+#### ·RF-01. Informacion del Usuario
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como cliente, quiero consultar el catálogo de productos y filtrarlos por categoría, para encontrar los que necesito comprar.
+&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del sistema quiero almacenar el nombre de usuario, el correo electrónico y la contraseña de cada usuario para poder identificarlo y asociarlo a su perfil de cliente, empleado o proveedor.
 
 [Prueba de aceptación positiva — PAP-01.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que existen productos pertenecientes a la categoría «Herramientas», cuando el cliente consulte dicha categoría el sistema mostrará los productos correspondientes con su nombre y precio.
+&nbsp;&nbsp;&nbsp;&nbsp;El administrador registra un nuevo usuario con un nombre de usuario y un correo electrónico que no están registrados anteriormente, junto con una contraseña válida. El sistema guarda correctamente sus datos.
 
 [Prueba de aceptación negativa — PAN-01.1]
 
@@ -162,9 +162,9 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;Dado que el código «PROD-101» ya pertenece a otro producto, cuando el administrador intenta registrar un segundo producto con ese mismo código, el sistema rechaza el registro e informa de que el código ya existe.
 
-#### ·RF-03. Consultar el stock por producto y almacén
+#### ·RF-03. Informacion del empleado
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como gestor de inventario, quiero consultar las unidades disponibles de cada producto en un almacén concreto, para conocer el stock existente antes de gestionar una operación.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los empleados quiero almacenar el DNI, el rol, la fecha de ingreso, el turno y el almacén en el que trabaja cada empleado para poder organizar al personal de los distintos almacenes.
 
 [Prueba de aceptación positiva — PAP-03.1]
 
@@ -174,13 +174,13 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;Suponiendo que el empleado consulta el stock de un código de producto inexistente, cuando realice la búsqueda el sistema informará de que el producto no está registrado y no presentará una cantidad de stock inventada.
 
-#### ·RF-04. Registrar la recepción de mercancías de un proveedor
+#### ·RF-04. Información de Producto
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como encargado de almacén, quiero consultar el registro de las mercancías recibidas de los proveedores indicando el producto, la cantidad, el coste unitario y el almacén de destino, para mantener actualizado el inventario.
+&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario quiero almacenar el código, nombre, descripción, peso, dimensiones y precio de cada producto, así como su categoría y proveedor, para identificar y organizar correctamente los productos del catálogo.
 
 [Prueba de aceptación positiva — PAP-04.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que un producto tiene 10 unidades registradas en el almacén, cuando el encargado registre la recepción válida de 20 unidades adicionales, el sistema registrará la compra y actualizará el stock a 30 unidades.
+&nbsp;&nbsp;&nbsp;&nbsp;El gestor de inventario registra un nuevo producto indicando un código y un nombre que no existen previamente, un peso de 2 kg, un precio de 30 € y una categoría y un proveedor existentes. El sistema almacena correctamente el producto.
 
 [Prueba de aceptación negativa — PAN-04.1]
 
@@ -192,7 +192,7 @@
 
 [Prueba de aceptación positiva — PAP-05.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Dado que el producto "PROD-101" está ubicado en el pasillo 2, estantería 3, cuando el operario consulte su ubicación, el sistema mostrará esos datos para facilitar su localización.
+&nbsp;&nbsp;&nbsp;&nbsp;El administrador intenta eliminar una categoría que tiene productos asociados. El sistema rechaza la operación hasta que dichos productos sean eliminados o asignados a otra categoría.
 
 [Prueba de aceptación negativa — PAN-05.1]
 
