@@ -138,127 +138,125 @@
 
 ### 4.1. Requisitos funcionales
 
-#### ·RF-01. Informacion del Usuario
+##### ·RF-01. Consultar el catálogo de productos
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del sistema quiero almacenar el nombre de usuario, el correo electrónico y la contraseña de cada usuario para poder identificarlo y asociarlo a su perfil de cliente, empleado o proveedor.
+&nbsp;&nbsp;&nbsp;&nbsp;Como cliente, quiero consultar el catálogo de productos y filtrarlos por categoría, para encontrar los que necesito comprar.
 
 [Prueba de aceptación positiva — PAP-01.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El administrador registra un nuevo usuario con un nombre de usuario y un correo electrónico que no están registrados anteriormente, junto con una contraseña válida. El sistema guarda correctamente sus datos.
+&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que existen productos pertenecientes a la categoría «Herramientas». Cuando el cliente consulte dicha categoría, el sistema mostrará los productos correspondientes con su código, nombre y precio, ordenados de menor a mayor precio.
 
 [Prueba de aceptación negativa — PAN-01.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que no existen productos en la categoría seleccionada, cuando el cliente realice la consulta el sistema mostrará un mensaje indicando que no se han encontrado productos, sin mostrar artículos de otras categorías.
+&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que no existen productos en la categoría seleccionada. Cuando el cliente realice la consulta, el sistema no mostrará ningún producto.
 
-#### ·RF-02. Registrar productos en el sistema
+##### ·RF-02. Consultar los precios de los productos por categoría
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario, quiero consultar el registro de nuevos productos con un código único, un nombre, un precio y una categoría, para mantener actualizado el catálogo de artículos.
+&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario, quiero consultar el precio mínimo, máximo y medio de los productos de cada categoría para comparar los precios de los artículos del catálogo.
 
 [Prueba de aceptación positiva — PAP-02.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Dado que el código «PROD-101» no está registrado y la categoría seleccionada existe, cuando el administrador introduce los datos válidos del producto, el sistema guarda el artículo y lo muestra en el catálogo.
+&nbsp;&nbsp;&nbsp;&nbsp;Al consultar los precios de la categoría «Herramientas», el sistema mostrará un precio mínimo de 5,50 €, un precio máximo de 50 € y un precio medio de 22 €.
 
 [Prueba de aceptación negativa — PAN-02.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Dado que el código «PROD-101» ya pertenece a otro producto, cuando el administrador intenta registrar un segundo producto con ese mismo código, el sistema rechaza el registro e informa de que el código ya existe.
+&nbsp;&nbsp;&nbsp;&nbsp;Si una categoría no tiene ningún producto asociado, el sistema no mostrará dicha categoría en el listado de precios.
 
-#### ·RF-03. Informacion del empleado
+##### ·RF-03. Consultar el stock por producto y almacén
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los empleados quiero almacenar el DNI, el rol, la fecha de ingreso, el turno y el almacén en el que trabaja cada empleado para poder organizar al personal de los distintos almacenes.
+&nbsp;&nbsp;&nbsp;&nbsp;Como gestor de inventario, quiero consultar las unidades disponibles de cada producto en un almacén concreto, para conocer el stock existente antes de gestionar una operación.
 
 [Prueba de aceptación positiva — PAP-03.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponiendo que el producto "PROD-101" tiene 25 unidades en el almacén de Sevilla, cuando el empleado consulte su stock en dicho almacén el sistema mostrará que hay 25 unidades disponibles.
+&nbsp;&nbsp;&nbsp;&nbsp;Suponiendo que el producto «PROD-101» tiene 25 unidades en el almacén de Sevilla, cuando el empleado consulte su stock en dicho almacén, el sistema mostrará que hay 25 unidades disponibles.
 
 [Prueba de aceptación negativa — PAN-03.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponiendo que el empleado consulta el stock de un código de producto inexistente, cuando realice la búsqueda el sistema informará de que el producto no está registrado y no presentará una cantidad de stock inventada.
+&nbsp;&nbsp;&nbsp;&nbsp;Si el empleado busca un producto que no tiene stock registrado en el almacén seleccionado, el sistema no mostrará ningún registro para dicha combinación de producto y almacén.
 
-#### ·RF-04. Información de Producto
+##### ·RF-04. Consultar las compras realizadas a cada proveedor
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario quiero almacenar el código, nombre, descripción, peso, dimensiones y precio de cada producto, así como su categoría y proveedor, para identificar y organizar correctamente los productos del catálogo.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de compras, quiero consultar las unidades compradas y el importe total de las compras realizadas a cada proveedor para controlar los gastos de abastecimiento.
 
 [Prueba de aceptación positiva — PAP-04.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El gestor de inventario registra un nuevo producto indicando un código y un nombre que no existen previamente, un peso de 2 kg, un precio de 30 € y una categoría y un proveedor existentes. El sistema almacena correctamente el producto.
+&nbsp;&nbsp;&nbsp;&nbsp;Si se han comprado a un proveedor 10 unidades de un producto a 5 € cada una y 20 unidades de otro producto a 3 € cada una, el sistema mostrará un total de 30 unidades compradas y un importe de 110 €.
 
 [Prueba de aceptación negativa — PAN-04.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Suponemos que el encargado está registrando una recepción de mercancías, si introduce una cantidad igual a cero, entonces el sistema rechazará la operación, informará del error y mantendrá sin cambios el stock anterior.
+&nbsp;&nbsp;&nbsp;&nbsp;Si no se ha realizado ninguna compra a un proveedor, este no aparecerá en el listado de compras realizadas.
 
-#### ·RF-05. Consultar la ubicación de un producto
+##### ·RF-05. Consultar la ubicación de un producto
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como operario de almacén, quiero consultar la ubicación física de un producto, para localizarlo rápidamente durante la preparación de los pedidos.
+&nbsp;&nbsp;&nbsp;&nbsp;Como operario de almacén, quiero consultar la ubicación física de un producto para localizarlo rápidamente durante la preparación de los pedidos.
 
 [Prueba de aceptación positiva — PAP-05.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El administrador intenta eliminar una categoría que tiene productos asociados. El sistema rechaza la operación hasta que dichos productos sean eliminados o asignados a otra categoría.
+&nbsp;&nbsp;&nbsp;&nbsp;Dado que el producto «PROD-101» está ubicado en la zona A, pasillo 2 y estantería 3 del almacén de Sevilla, cuando el operario consulte su ubicación, el sistema mostrará esos datos para facilitar su localización.
 
 [Prueba de aceptación negativa — PAN-05.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Dado que un producto no tiene ninguna ubicación registrada, cuando el operario intente localizarlo, el sistema informará de que no dispone de una ubicación asignada, sin mostrar una localización incorrecta.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un producto no tiene ningún registro de stock asociado a un almacén, el sistema no mostrará ninguna ubicación para dicho producto.
 
-#### ·RF-06. Crear pedidos de clientes
+##### ·RF-06. Consultar el importe total de los pedidos
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como cliente, quiero poder realizar una búsqueda de productos para poder crear un pedido que contenga uno o varios productos y sus cantidades, para solicitar la compra de los artículos que necesito.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de ventas, quiero consultar el importe total de cada pedido para conocer el valor de las ventas realizadas.
 
 [Prueba de aceptación positiva — PAP-06.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Cuando un cliente registrado crea un pedido que contiene al menos una línea de venta con cantidades válidas, el sistema registra el pedido y lo asocia al cliente correspondiente.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un pedido contiene 2 unidades de un producto cuyo precio unitario es de 50 €, al realizar la consulta el sistema mostrará un importe total de 100 € para dicho pedido.
 
 [Prueba de aceptación negativa — PAN-06.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Si un cliente intenta confirmar un pedido sin incluir ninguna línea de venta, el sistema rechaza la operación y muestra un mensaje indicando que debe añadir al menos un producto.
+&nbsp;&nbsp;&nbsp;&nbsp;Si no existe ningún pedido registrado, el sistema mostrará un listado vacío sin indicar ningún importe.
 
-#### ·RF-07. Validar el stock antes de confirmar una venta
+##### ·RF-07. Consultar los productos con stock bajo
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como empleado responsable de procesar pedidos, quiero poder consultar la disponibilidad de los productos antes de confirmar una venta, para evitar comprometer mercancía que no existe en el inventario.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable del inventario, quiero consultar los productos que han alcanzado su cantidad mínima de stock en cada almacén para poder planificar su reposición.
 
 [Prueba de aceptación positiva — PAP-07.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Al confirmar la venta de un producto del que hay 10 unidades disponibles y se solicitan 4, el sistema acepta la operación y actualiza el stock a 6 unidades.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un producto tiene 5 unidades disponibles en un almacén y su cantidad mínima es de 5 unidades, el sistema mostrará dicho producto en el listado de productos con stock bajo.
 
 [Prueba de aceptación negativa — PAN-07.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Cuando se intenta confirmar una venta de 8 unidades de un producto del que solo quedan 5 disponibles, el sistema bloquea la operación por falta de stock y mantiene las 5 unidades en el inventario.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un producto tiene 20 unidades disponibles en un almacén y su cantidad mínima es de 5 unidades, el sistema no lo incluirá en el listado de productos con stock bajo de dicho almacén.
 
-#### ·RF-08. Validar los productos durante la preparación de un pedido
+##### ·RF-08. Consultar los pedidos pendientes
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como operario de almacén, quiero consultar que los productos y las cantidades recogidos coinciden con las líneas del pedido, para evitar enviar artículos incorrectos a los clientes.
+&nbsp;&nbsp;&nbsp;&nbsp;Como operario de almacén, quiero consultar los pedidos que se encuentran pendientes para saber cuáles quedan por preparar.
 
 [Prueba de aceptación positiva — PAP-08.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;La preparación de un pedido se valida correctamente cuando el operario recoge las 3 unidades solicitadas del producto «PROD-101» y confirma que la referencia y la cantidad coinciden con las indicadas en el pedido.
+&nbsp;&nbsp;&nbsp;&nbsp;Si existen tres pedidos cuyo estado es «Pendiente», al realizar la consulta el sistema mostrará los tres pedidos junto con su identificador, fecha de realización y cliente correspondiente.
 
 [Prueba de aceptación negativa — PAN-08.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Si el pedido solicita el producto «PROD-101» y el operario intenta validar el producto «PROD-202», el sistema impide confirmar esa línea e informa de que la referencia recogida no coincide con la solicitada.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un pedido se encuentra en estado «Enviado», el sistema no lo mostrará en el listado de pedidos pendientes.
 
-#### ·RF-09. Gestionar el estado de los pedidos
+##### ·RF-09. Consultar el número de pedidos por estado
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como empleado responsable de los envíos, quiero consultar y actualizar el estado de los pedidos, para conocer su situación y realizar un seguimiento de su entrega.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los envíos, quiero consultar cuántos pedidos se encuentran en cada estado para conocer la situación actual de los pedidos.
 
 [Prueba de aceptación positiva — PAP-09.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Cuando se selecciona un estado válido para un pedido ("pendiente", "en preparación", "enviado" o "entregado"), el empleado guardará la modificación y podrá consultar posteriormente el nuevo estado del pedido.
+&nbsp;&nbsp;&nbsp;&nbsp;Si existen 3 pedidos pendientes y 2 pedidos enviados, el sistema mostrará que hay 3 pedidos en estado «Pendiente» y 2 en estado «Enviado».
 
 [Prueba de aceptación negativa — PAN-09.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Si el empleado introduce un estado no admitido, como "en ruta", el sistema rechazará la modificación, mostrará un mensaje de error y conservará el estado anterior del pedido.
+&nbsp;&nbsp;&nbsp;&nbsp;Si no existe ningún pedido en estado «Entregado», el sistema no incluirá dicho estado en el listado de resultados.
 
-#### ·RF-10. Registrar usuarios y controlar sus tipos
+##### ·RF-10. Consultar los clientes que han realizado más de un pedido
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del sistema, quiero consultar los registros de los usuarios con un correo electrónico único y asignarles un tipo de usuario, cliente o empleado, para mantener sus perfiles identificados y evitar duplicidades.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de ventas, quiero consultar los clientes que han realizado más de un pedido para identificar a los clientes habituales.
 
 [Prueba de aceptación positiva — PAP-10.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Se probará a registrar un usuario con correo electrónico todavía no registrado en la base de datos y se le asignará el tipo "cliente". El sistema creará el perfil con éxito y podrá ser consultado.
+&nbsp;&nbsp;&nbsp;&nbsp;Si un cliente ha realizado 3 pedidos, el sistema mostrará su identificador junto con el número de pedidos realizados.
 
-[Prueba de aceptación negativa — PAN-10.1]  
+[Prueba de aceptación negativa — PAN-10.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Se probará a registrar un usuario como cliente y empleado al mismo tiempo. El sistema rechazará la operación, mandando un mensaje de error e informando de que ambas categorías son excluyentes.
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;Si un cliente únicamente ha realizado un pedido, el sistema no lo incluirá en el listado de clientes habituales.
 
 
 ### 4.1.1. Requisitos de información
