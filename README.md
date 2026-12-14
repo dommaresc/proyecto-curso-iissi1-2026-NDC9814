@@ -25,7 +25,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;La falta de un sistema informático centralizado ha generado diversos problemas operativos graves:
 
-&nbsp;&nbsp;&nbsp;&nbsp;__-Inexactitud del inventario__: Hay diferencias frecuentes entre la cantidad de stock anotado en las hojas de cálculo y la cantidad real de producto que hay en el almacén. Esto cauda faltas inesperadas o compras innecesarias.
+&nbsp;&nbsp;&nbsp;&nbsp;__-Inexactitud del inventario__: Hay diferencias frecuentes entre la cantidad de stock anotado en las hojas de cálculo y la cantidad real de producto que hay en el almacén. Esto causa faltas inesperadas o compras innecesarias.
   
 &nbsp;&nbsp;&nbsp;&nbsp;__Automatizar el control de inventario:__ Mantener el stock actualizado en tiempo real tras cada entrada, salida o reubicación de mercancía.
 
@@ -126,7 +126,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pueden registrarse con un correo electrónico y contraseña, gestionar sus datos de contacto, crear pedidos y realizar un seguimiento del estado de sus compras.
 
-&nbsp;&nbsp;&nbsp;&nbsp;__-Empleados (Personal Interno):__ Personal de la organización vinculado por fehca de ingreso y un puesto de trabajo específico que determina su nivel de acceso:
+&nbsp;&nbsp;&nbsp;&nbsp;__-Empleados (Personal Interno):__ Personal de la organización vinculado por fecha de ingreso y un puesto de trabajo específico que determina su nivel de acceso:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__Encargados:__ Tienen permiso para administrar un almacén concreto, consultar stock en tiempo real, registrar líneas de compra y validar la recepción de mercancía.
 
@@ -557,8 +557,6 @@ __R.N.F.08 Adaptabilidad__
 
 ### 5.2. Escenarios de prueba
 
-- con descripción textual y diagrama de objetos UML.
-
 ### - PRUEBA 1: Creación de un pedido y validación de stock
 
   ## 1.1 Descripción textual
@@ -576,7 +574,7 @@ __R.N.F.08 Adaptabilidad__
 
   ## 2.1 Descripción textual
 
-  &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comercializarlas.
+  &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas unidades del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comercializarlas.
 
   ## 2.2 Diagrama UML
 <img width="617" height="791" alt="Captura de pantalla 2026-12-14 192445" src="https://github.com/user-attachments/assets/dc5240cc-54d6-474e-8faa-7e5efd5811eb" />
@@ -595,7 +593,7 @@ __R.N.F.08 Adaptabilidad__
 | R.I.03. Información de Empleado  | Empleado<br>Almacén  | Empleado gestiona Línea_compra<br>Empleado trabaja en Almacén<br>Empleado gestiona Pedido  | DNI no vacío y único  |
 | R.I.04. Información de Producto  | Producto<br>Categoría<br>Proveedor  | Línea_compra pertenece a Producto<br>Proveedor suministra Producto<br>Producto corresponde a Categoría<br>Producto registra Stock<br>Producto se relaciona con Pedido  | Código y nombre únicos<br>Peso > 0<br>Precio Producto >= 0  |
 | R.I.05. Información de Categoría  | Categoría<br>Producto  | Producto corresponde a Categoría<br>Categoría padre de Categoría  | Nombre único<br>1 Categoría por Producto<br>No eliminar categorías con productos asociados<br>Una categoría no puede ser su propia categoría padre  |
-| R.I.06. Información de Almacén  | Almacén  | Empleado trabaja en Almacén<br>Línea_compra abastece Almacén<br>Producto registra Stock  | Pasillo y estantería > 0  |
+| R.I.06. Información de Almacén  | Almacén  | Empleado trabaja en Almacén<br>Línea_compra abastece Almacén<br>Almacén registra Stock  | Pasillo y estantería > 0  |
 | R.I.07. Información de Stock  | Producto<br>Almacén<br>Stock  | Línea_compra abastece Almacén<br>Producto registra Stock<br>Producto se relaciona con Pedido  | Cantidades disponible y mínima >= 0<br>Un registro por producto y almacén<br>No vender por debajo de la cantidad mínima  |
 | R.I.08. Información de Proveedor  | Producto<br>Proveedor<br>Línea de Compra  | Especialización Usuario -> Proveedor<br>Línea_compra pertenece a Producto<br>Proveedor suministra Producto  | NIF de Proveedor no vacío<br>Teléfono de 9 cifras<br>Plazo de entrega >= 0  |
 | R.I.09. Información de Pedido  | Cliente<br>Empleado<br>Pedido<br>Línea de Venta  | Cliente realiza Pedido<br>Empleado gestiona Pedido<br>Producto se relaciona con Pedido  | 1 Cliente y 1 Empleado por Pedido<br>Al menos 1 Línea de Venta<br>Estado con valores permitidos<br>Fecha de envío >= fecha de realización  |
@@ -652,35 +650,12 @@ Las claves alternativas separadas por punto y coma son independientes, mientras 
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
   
 Hemos decidido transformar la jerarquía de Usuario en cuatro relaciones, una para la superclase Usuario y otras tres para las subclases Cliente, Empleado y Proveedor.
 En la superclase guardamos los atributos comunes a todos los usuarios, mientras que en las subclases guardamos los atributos propios de cada tipo de usuario. De esta forma evitamos repetir información y tener atributos con valores nulos que no correspondan a determinados usuarios. Cada subclase tiene su propia clave primaria y una clave foránea (usuarioId) que referencia a la clave primaria de Usuario. Esta clave foránea es única y obligatoria, ya que cada cliente, empleado o proveedor debe estar asociado a un único usuario y no puede haber dos registros del mismo tipo asociados al mismo usuario.
 
-
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
-## Referencias
+
 
 
