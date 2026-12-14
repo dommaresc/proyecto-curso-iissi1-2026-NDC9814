@@ -88,17 +88,17 @@
 
 | Término | Imagen | Descripción |
 | :--- | :---: | :--- |
-| **Almacén** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/17ad5df0-43db-4e74-b8f6-a7e3a4af9456" /> | Instalación física, gestionada por un empleado, encargada del almanaje de bienes dentro de la cadena de suministro |
+| **Almacén** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/17ad5df0-43db-4e74-b8f6-a7e3a4af9456" /> | Instalación física, gestionada por un empleado, encargada del almacenaje de bienes dentro de la cadena de suministro. |
 | **Categoría** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/4a3330e6-9bd4-44e3-8795-b378ce4aaa4e" /> | Agrupación de productos que permite estructurar el catálogo. |
 | **Cliente** |<img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/5bc3d3c0-5847-4a78-8f5a-db451551db3a" /> | Tipo de usuario externo del sistema que realiza pedidos de compra y cuenta con datos asociados a su usuario e incluye la dirección para localizar a este cliente. |
 | **Empleado** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/a85b7b3a-0311-4f63-8e0b-9247fcd3594c" /> | Tipo de usuario interno de la organización vinculado a un puesto de trabajo y fecha de ingreso, encargado de gestionar almacenes, procesar pedidos y aprobar compras. |
-| **Línea de Compra** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/77283850-08d9-4efe-9363-da3cc5864017" /> | Detalle de los artículos recibidos de un proveedor en un almacén específico, indicando cantidad, costo unitario, fecha, producto y el empleado que gestiona la recepción. |
+| **Línea de Compra** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/77283850-08d9-4efe-9363-da3cc5864017" /> | Detalle de los artículos recibidos de un proveedor en un almacén específico, indicando cantidad, coste unitario, fecha, número de lote, producto y el empleado que gestiona la recepción. |
 | **Línea de Venta** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/e9b75103-6c5f-4e17-8985-65575db2f84b" />| Detalle de los productos incluidos en un pedido de cliente, que especifica la cantidad solicitada, el precio unitario y el subtotal correspondiente. |
 | **Pedido** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/abb62818-84b1-4f3e-8ed4-d78952493c9c" /> | Solicitud realizada por un cliente y procesada por un empleado, la cual contiene una o más líneas de venta, un estado, una fecha y un cálculo total. |
-| **Producto** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/df2b13ae-10a4-4730-a6e8-bc3f129369e2" /> | Artículo comercializado en el sistema, caracterizado por un nombre, un precio y asociado obligatoriamente a una categoría y uno o varios proveedores. |
-| **Proveedor** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/fb02b951-820a-4e11-9a8a-ac7f3a82c972" /> | Entidad externa que suministra los productos, con la cual se registran las líneas de compra. |
-| **Stock** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/dc8ac227-28db-45d7-a7dd-1c7c482ce456" /> | Cantidad disponible de un producto específico en un almacén determinado, calculada en función de las entradas por compras y las salidas por ventas. |
-| **Usuario** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/5b2de0e6-8bf7-414c-904f-00eb4989f53f" /> | Entidad base del sistema que cuenta con un identificador, un correo electrónico único, una contraseña, un teléfono de contacto y un rol, especializándose exclusivamente como cliente o como empleado. |
+| **Producto** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/df2b13ae-10a4-4730-a6e8-bc3f129369e2" /> | Artículo comercializado en el sistema, caracterizado por un nombre, un precio y asociado obligatoriamente a una categoría y a un proveedor. |
+| **Proveedor** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/fb02b951-820a-4e11-9a8a-ac7f3a82c972" /> | Tipo de usuario externo (empresa) que suministra los productos y con el que se registran las líneas de compra. |
+| **Stock** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/dc8ac227-28db-45d7-a7dd-1c7c482ce456" /> | Cantidad disponible de un producto específico en un almacén determinado, calculada en función de las entradas por compras y las salidas por ventas, junto con una cantidad mínima que sirve para planificar la reposición. |
+| **Usuario** | <img width="450" height="346" alt="image" src="https://github.com/user-attachments/assets/5b2de0e6-8bf7-414c-904f-00eb4989f53f" /> | Entidad base del sistema que cuenta con un identificador, un nombre de usuario y un correo electrónico únicos y una contraseña, especializándose exclusivamente como cliente, empleado o proveedor. |
 
 ## 3. Visión general del sistema
 
@@ -409,13 +409,13 @@
 
 **R.N.01. Clasificación de productos**
 
-Todo producto debe pertenecer obligatoriamente a una única categoria.
+Todo producto debe pertenecer obligatoriamente a una única categoría.
 
 [Prueba de aceptación positiva — PAP-01.1]
 
 Al registrar un nuevo producto en el sistema, si el administrador selecciona una categoría existente para asociarla a un artículo, el sistema guarda correctamente el producto en dicha categoría.
 
-[Prueba de aceptación negativa — PAP-01.1]
+[Prueba de aceptación negativa — PAN-01.1]
 
 Durante el alta de un nuevo producto, si el administrador intenta dejar el campo de categoría vacío o asignarle simultáneamente varias categorías, el sistema rechaza la operación e informa que el producto debe pertenecer a una única categoría. 
 
@@ -426,11 +426,11 @@ Durante el alta de un nuevo producto, si el administrador intenta dejar el campo
 
 [Prueba de aceptación positiva — PAP-02.1]
 
-Al registrar un nuevo usuario en la plataforma con un correo único y asignarle el rol de "Cliente", el sistema crea el perfil con éxito como cliente sin registrarlo como empleado.
+Al registrar un nuevo usuario en la plataforma con un correo único y darlo de alta como cliente, el sistema crea el perfil de cliente con éxito sin registrarlo como empleado ni como proveedor.
 
-[Prueba de aceptación negativa — PAP-02.1]
+[Prueba de aceptación negativa — PAN-02.1]
 
-Cuando un usuario intenta registrarse en el sistema indicando de forma simultánea los roles de "Cliente" y "Empleado", el sistema bloquea el registro y muestra un error indicando que ambas categorías no pueden ser seleccionadas al mismo tiempo.
+Cuando se intenta dar de alta como empleado a un usuario que ya está registrado como cliente, el sistema bloquea el registro y muestra un error indicando que el usuario ya es cliente o proveedor.
 
 
 **R.N.03. Gestión de pedidos**
@@ -439,36 +439,36 @@ Cuando un usuario intenta registrarse en el sistema indicando de forma simultán
 
 [Prueba de aceptación positiva — PAP-03.1]
 
-Tras realizar un pedido válido, si el empleado responsable lo procesa y se asignan ambos identificadores en el sistema, el pedido se guarda quedando vinculado el cliente y el empleado correspondiente
+Tras realizar un pedido válido, si el empleado responsable lo procesa y se asignan ambos identificadores en el sistema, el pedido se guarda quedando vinculado al cliente y al empleado correspondientes.
 
-[Prueba de aceptación negativa — PAP-03.1]
+[Prueba de aceptación negativa — PAN-03.1]
 
-Al intentar confirmar un pedido sin haber asignado un empleado encargado de procesarlo, el sistema rechaza la orden por estar incompleta y no permite guardarla
+Al intentar confirmar un pedido sin haber asignado un empleado encargado de procesarlo, el sistema rechaza la orden por estar incompleta y no permite guardarla.
 
 
 **R.N.04. Contenido de los pedidos**
 
-&nbsp;&nbsp;&nbsp;&nbsp;Todo pedido debe contener al menos una linea de venta, correspondiente a un producto solicitado por el cliente.
+&nbsp;&nbsp;&nbsp;&nbsp;Todo pedido debe contener al menos una línea de venta, correspondiente a un producto solicitado por el cliente.
 
 [Prueba de aceptación positiva — PAP-04.1]
 
 Cuando un cliente crea una solicitud de compra y añade a su cesta al menos una línea de venta con un producto y cantidad válidos, el sistema acepta el pedido con éxito.
 
-[Prueba de aceptación negativa — PAP-04.1]
+[Prueba de aceptación negativa — PAN-04.1]
 
 En la situación de que un cliente intente confirmar un pedido cuya orden no incluye ninguna línea de venta, el sistema rechaza la operación y muestra un mensaje indicando que debe añadir al menos un producto.
 
 **R.N.05. Cantidades y precios de venta**
 
-&nbsp;&nbsp;&nbsp;&nbsp;En cada linea de venta, la cantidad solicitada debe ser mayor que cero y el precio unitario del producto también debe ser positivo.
+&nbsp;&nbsp;&nbsp;&nbsp;En cada línea de venta, la cantidad solicitada debe ser mayor que cero y el precio unitario del producto también debe ser positivo.
 
 [Prueba de aceptación positiva — PAP-05.1]
 
-Al procesar una línea de venta introduciendo 3 unidades de un artículo a un precio de 20€(ambos mayores que cero), el sistema acepta la línea y calcula correctamente el total.
+Al procesar una línea de venta introduciendo 3 unidades de un artículo a un precio de 20 € (ambos mayores que cero), el sistema acepta la línea y calcula correctamente el total.
 
-[Prueba de aceptación negativa — PAP-05.1]
+[Prueba de aceptación negativa — PAN-05.1]
 
-Si el usuario añade un artículo la línea de venta indicando una cantidad igual a cero o un precio negativo, el sistema rechaza la línea indicando que la cantidad y el precio deben ser estrictamente mayores que cero
+Si el usuario añade un artículo a la línea de venta indicando una cantidad igual a cero o un precio negativo, el sistema rechaza la línea indicando que la cantidad y el precio deben ser estrictamente mayores que cero.
 
 **R.N.06. Precio válido de los productos**
 
@@ -476,21 +476,21 @@ Si el usuario añade un artículo la línea de venta indicando una cantidad igua
 
 [Prueba de aceptación positiva — PAP-06.1]
 
-Al dar de alta un producto en el inventario con un precio de venta de 45€, el sistema valida que es un valor positivo y se almacena el artículo correctamente en el catálogo.
+Al dar de alta un producto en el inventario con un precio de venta de 45 €, el sistema valida que no es un valor negativo y almacena el artículo correctamente en el catálogo.
 
-[Prueba de aceptación negativa — PAP-06.1]
+[Prueba de aceptación negativa — PAN-06.1]
 
-Durante el registro de un artículo, si el usuario introduce un precio de venta con un valor negativo(por ejemplo, -10€), el sistema detecta el error mediante la restricción y rechaza la inserción del producto.
+Durante el registro de un artículo, si el usuario introduce un precio de venta con un valor negativo (por ejemplo, -10 €), el sistema detecta el error mediante la restricción y rechaza la inserción del producto.
 
 **R.N.07. Disponibilidad de inventario**
 
-&nbsp;&nbsp;&nbsp;&nbsp;No se podrá confirmar la venta de un producto si la cantidad solicitada supera las unidades disponibles en stock. En ese caso, el pedido deberá rechazarse o esperar hasta tener suficientes unidades.
+&nbsp;&nbsp;&nbsp;&nbsp;No se podrá confirmar la venta de un producto si, al descontar la cantidad solicitada, las unidades disponibles en el almacén quedan por debajo de la cantidad mínima de stock de ese producto. En ese caso, la venta se rechaza.
 
 [Prueba de aceptación positiva — PAP-07.1]
 
-Partiendo de un producto que cuenta con un stock de 10 unidades disponibles, al solicitar la compra de 4 unidades, el sistema acepta la transacción y actualiza automáticamente el inventario restando la cantidad vendida.
+Partiendo de un producto que cuenta con 10 unidades disponibles y una cantidad mínima de 2 unidades, al solicitar la compra de 4 unidades, el sistema acepta la venta y actualiza automáticamente el inventario a 6 unidades.
 
-[Prueba de aceptación negativa — PAP-07.1]
+[Prueba de aceptación negativa — PAN-07.1]
 
 Cuando se intenta confirmar una venta de 8 unidades de un producto del que únicamente se dispone de 5 unidades en stock, el sistema bloquea la operación por falta de existencias y mantiene intacto el inventario.
 
