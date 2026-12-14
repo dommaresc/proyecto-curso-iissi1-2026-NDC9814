@@ -555,7 +555,7 @@ __R.N.F.08 Adaptabilidad__
 ### 5.1. Diagramas de clases UML
 <br><br>
 <p align="center">
-<img width="1145" height="708" alt="Captura de pantalla 2026-12-14 190936" src="https://github.com/user-attachments/assets/970f00a2-7dcb-49be-b9a3-61929bc86a65" />
+<img width="1327" height="797" alt="Captura de pantalla 2026-12-14 192410" src="https://github.com/user-attachments/assets/c9997acd-7057-4618-8e73-31da70b3bd19" />
 
 
 </p>
@@ -569,10 +569,10 @@ __R.N.F.08 Adaptabilidad__
 
   ## 1.1 Descripción textual
 
-  &nbsp;&nbsp;&nbsp;&nbsp; Un cliente registrado (José López) desea realiza un pedido de compra de 2 unidades del producto "Taladro" (PROD-101). El sistema comprueba mediante las reglas de negocio que haya stock suficiente en el inventario (hay 10 unidades disponibles). Al validarse correctamente, el sistema crea el objeto "Pedido", genera su "Línea de venta" correspondiente, vincula al cliente y al empleado encargado de procesarlo, y descuenta automáticamente las unidades del "Stock", dejando el pedido en estado "pendiente".
+  &nbsp;&nbsp;&nbsp;&nbsp; Un cliente registrado (José López) desea realizar un pedido de compra de 2 unidades del producto "Taladro" (PROD-101). El sistema comprueba mediante las reglas de negocio que haya stock suficiente en el inventario (hay 10 unidades disponibles). Al validarse correctamente, el sistema crea el objeto "Pedido", genera su "Línea de venta" correspondiente, vincula al cliente y al empleado encargado de procesarlo, y descuenta automáticamente las unidades del "Stock", dejando el pedido en estado "pendiente".
 
   ## 1.2 Diagrama UML
-<img width="722" height="806" alt="Captura de pantalla 2026-12-14 190946" src="https://github.com/user-attachments/assets/61810587-0ff8-4d96-aa6a-d5eff3509e92" />
+<img width="660" height="775" alt="Captura de pantalla 2026-12-14 192424" src="https://github.com/user-attachments/assets/31a88f08-4cf7-4cd0-bc71-418b9d5ced94" />
 
 
 
@@ -582,10 +582,10 @@ __R.N.F.08 Adaptabilidad__
 
   ## 2.1 Descripción textual
 
-  &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comerciazarlas.
+  &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comercializarlas.
 
   ## 2.2 Diagrama UML
-<img width="658" height="828" alt="Captura de pantalla 2026-12-14 190956" src="https://github.com/user-attachments/assets/33900219-a05a-45b7-a930-710e11d266c3" />
+<img width="617" height="791" alt="Captura de pantalla 2026-12-14 192445" src="https://github.com/user-attachments/assets/dc5240cc-54d6-474e-8faa-7e5efd5811eb" />
 
 
 
