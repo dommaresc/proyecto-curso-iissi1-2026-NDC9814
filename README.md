@@ -555,7 +555,8 @@ __R.N.F.08 Adaptabilidad__
 ### 5.1. Diagramas de clases UML
 <br><br>
 <p align="center">
-<img width="1443" height="878" alt="Captura de pantalla 2026-12-14 180002" src="https://github.com/user-attachments/assets/1909d4f5-e9dc-487b-b2d1-04198b7b2782" />
+<img width="1462" height="880" alt="Captura de pantalla 2026-12-14 184653" src="https://github.com/user-attachments/assets/f7a0e436-4854-436d-905e-7a0dfe109fa4" />
+
 
 </p>
 <br><br>
