@@ -1,16 +1,16 @@
-DROP TABLE IF EXISTS LineasCompra;
-DROP TABLE IF EXISTS LineasVenta;
-DROP TABLE IF EXISTS Pedidos;
-DROP TABLE IF EXISTS Stock;
-DROP TABLE IF EXISTS Productos;
-DROP TABLE IF EXISTS Categorias;
-DROP TABLE IF EXISTS Proveedores;
-DROP TABLE IF EXISTS Empleados;
-DROP TABLE IF EXISTS Almacenes;
-DROP TABLE IF EXISTS Clientes;
-DROP TABLE IF EXISTS Usuarios;
+DROP TABLE IF EXISTS lineascompra;
+DROP TABLE IF EXISTS lineasventa;
+DROP TABLE IF EXISTS pedidos;
+DROP TABLE IF EXISTS stock;
+DROP TABLE IF EXISTS productos;
+DROP TABLE IF EXISTS categorias;
+DROP TABLE IF EXISTS proveedores;
+DROP TABLE IF EXISTS empleados;
+DROP TABLE IF EXISTS almacenes;
+DROP TABLE IF EXISTS clientes;
+DROP TABLE IF EXISTS usuarios;
 
-CREATE TABLE Usuarios (
+CREATE TABLE usuarios (
     id INT NOT NULL AUTO_INCREMENT,
     nombreUsuario VARCHAR(64) NOT NULL,
     email VARCHAR(100) NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE Usuarios (
 );
 
 
-CREATE TABLE Clientes (
+CREATE TABLE clientes (
     id INT NOT NULL AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     telefono INT NOT NULL,
@@ -31,12 +31,12 @@ CREATE TABLE Clientes (
     preferencias TEXT,
     PRIMARY KEY (id),
     UNIQUE (usuarioId),
-    FOREIGN KEY (usuarioId) REFERENCES Usuarios (id)
+    FOREIGN KEY (usuarioId) REFERENCES usuarios (id)
         ON DELETE CASCADE,
     CONSTRAINT ck_cliente_telefono CHECK (telefono >= 100000000 AND telefono <= 999999999)
 );
 
-CREATE TABLE Almacenes (
+CREATE TABLE almacenes (
     id INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
     zona VARCHAR(32) NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE Almacenes (
 );
 
 
-CREATE TABLE Empleados (
+CREATE TABLE empleados (
     id INT NOT NULL AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     almacenId INT NOT NULL,
@@ -60,15 +60,15 @@ CREATE TABLE Empleados (
     PRIMARY KEY (id),
     UNIQUE (usuarioId),
     UNIQUE (dni),
-    FOREIGN KEY (usuarioId) REFERENCES Usuarios (id)
+    FOREIGN KEY (usuarioId) REFERENCES usuarios (id)
         ON DELETE CASCADE,
-    FOREIGN KEY (almacenId) REFERENCES Almacenes (id)
+    FOREIGN KEY (almacenId) REFERENCES almacenes (id)
     	  ON DELETE RESTRICT,
     CONSTRAINT ck_empleado_dni CHECK (dni <> '')
 );
 
 
-CREATE TABLE Proveedores (
+CREATE TABLE proveedores (
     id INT NOT NULL AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     telefono INT NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE Proveedores (
     condiciones TEXT,
     PRIMARY KEY (id),
     UNIQUE (usuarioId),
-    FOREIGN KEY (usuarioId) REFERENCES Usuarios (id)
+    FOREIGN KEY (usuarioId) REFERENCES usuarios (id)
         ON DELETE CASCADE,
     CONSTRAINT ck_proveedor_telefono CHECK (telefono >= 100000000 AND telefono <= 999999999),
     CONSTRAINT ck_proveedor_nif CHECK (nif <> ''),
@@ -85,18 +85,18 @@ CREATE TABLE Proveedores (
 );
 
 
-CREATE TABLE Categorias (
+CREATE TABLE categorias (
     id INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(64) NOT NULL,
     descripcion VARCHAR(255),
     categoriaPadre INT,
     PRIMARY KEY (id),
     UNIQUE (nombre),
-    FOREIGN KEY (categoriaPadre) REFERENCES Categorias (id)
+    FOREIGN KEY (categoriaPadre) REFERENCES categorias (id)
     	  ON DELETE RESTRICT
 );
 
-CREATE TABLE Productos (
+CREATE TABLE productos (
     id INT NOT NULL AUTO_INCREMENT,
     categoriaId INT NOT NULL,
     proveedorId INT NOT NULL,
@@ -110,9 +110,9 @@ CREATE TABLE Productos (
     UNIQUE (codigo),
     UNIQUE (nombre),
     UNIQUE (id, proveedorId),
-    FOREIGN KEY (categoriaId) REFERENCES Categorias (id)
+    FOREIGN KEY (categoriaId) REFERENCES categorias (id)
         ON DELETE RESTRICT,
-    FOREIGN KEY (proveedorId) REFERENCES Proveedores (id)
+    FOREIGN KEY (proveedorId) REFERENCES proveedores (id)
     	  ON DELETE RESTRICT,
     CONSTRAINT ck_producto_codigo CHECK(codigo <> ''),
     CONSTRAINT ck_producto_peso CHECK (peso > 0),
@@ -120,7 +120,7 @@ CREATE TABLE Productos (
 );
 
 
-CREATE TABLE Stock (
+CREATE TABLE stock (
     id INT NOT NULL AUTO_INCREMENT,
     productoId INT NOT NULL,
     almacenId INT NOT NULL,
@@ -128,9 +128,9 @@ CREATE TABLE Stock (
     cantidadMinima INT NOT NULL DEFAULT 0,
     PRIMARY KEY (id),
     UNIQUE (productoId, almacenId),
-    FOREIGN KEY (productoId) REFERENCES Productos (id)
+    FOREIGN KEY (productoId) REFERENCES productos (id)
         ON DELETE CASCADE,
-    FOREIGN KEY (almacenId) REFERENCES Almacenes (id)
+    FOREIGN KEY (almacenId) REFERENCES almacenes (id)
     	  ON DELETE RESTRICT,
     CONSTRAINT ck_stock_actual CHECK (cantidadDisponible >= 0),
     CONSTRAINT ck_stock_minimo CHECK (cantidadMinima >= 0),
@@ -138,7 +138,7 @@ CREATE TABLE Stock (
 );
 
 
-CREATE TABLE Pedidos (
+CREATE TABLE pedidos (
     id INT NOT NULL AUTO_INCREMENT,
     clienteId INT NOT NULL,
     empleadoId INT NOT NULL,
@@ -147,15 +147,15 @@ CREATE TABLE Pedidos (
     direccionEntrega VARCHAR(255) NOT NULL,
     estado ENUM('Pendiente', 'En preparacion', 'Enviado', 'Entregado') NOT NULL DEFAULT 'Pendiente',
     PRIMARY KEY (id),
-    FOREIGN KEY (clienteId) REFERENCES Clientes (id)
+    FOREIGN KEY (clienteId) REFERENCES clientes (id)
         ON DELETE RESTRICT,
-    FOREIGN KEY (empleadoId) REFERENCES Empleados (id)
+    FOREIGN KEY (empleadoId) REFERENCES empleados (id)
         ON DELETE RESTRICT,
     CONSTRAINT ck_pedido_fechas CHECK (fechaEnvio IS NULL OR fechaEnvio >= fechaRealizacion)
 );
 
 
-CREATE TABLE LineasVenta (
+CREATE TABLE lineasventa (
     id INT NOT NULL AUTO_INCREMENT,
     pedidoId INT NOT NULL,
     productoId INT NOT NULL,
@@ -165,16 +165,16 @@ CREATE TABLE LineasVenta (
     precioTotal DECIMAL(20,2) AS (cantidad * precioUnitario),
     PRIMARY KEY (id),
     UNIQUE (pedidoId, productoId, almacenId),
-    FOREIGN KEY (pedidoId) REFERENCES Pedidos (id)
+    FOREIGN KEY (pedidoId) REFERENCES pedidos (id)
         ON DELETE CASCADE,
-    FOREIGN KEY (productoId, almacenId) REFERENCES Stock (productoId, almacenId)
+    FOREIGN KEY (productoId, almacenId) REFERENCES stock (productoId, almacenId)
         ON DELETE RESTRICT,
     CONSTRAINT ck_lv_cantidad CHECK (cantidad > 0),
     CONSTRAINT ck_lv_precio CHECK (precioUnitario > 0)
 );
 
 
-CREATE TABLE LineasCompra (
+CREATE TABLE lineascompra (
     id INT NOT NULL AUTO_INCREMENT,
     proveedorId INT NOT NULL,
     productoId INT NOT NULL,
@@ -186,11 +186,11 @@ CREATE TABLE LineasCompra (
     precioUnitario DECIMAL(10,2) NOT NULL,
     precioTotal DECIMAL(20,2) AS (cantidad * precioUnitario),
     PRIMARY KEY (id),
-    FOREIGN KEY (productoId, proveedorId) REFERENCES Productos (id, proveedorId)
+    FOREIGN KEY (productoId, proveedorId) REFERENCES productos (id, proveedorId)
         ON DELETE RESTRICT,
-    FOREIGN KEY (empleadoId) REFERENCES Empleados (id)
+    FOREIGN KEY (empleadoId) REFERENCES empleados (id)
         ON DELETE RESTRICT,
-    FOREIGN KEY (almacenId) REFERENCES Almacenes (id)
+    FOREIGN KEY (almacenId) REFERENCES almacenes (id)
     	  ON DELETE RESTRICT,
     CONSTRAINT ck_lc_cantidad CHECK (cantidad > 0),
     CONSTRAINT ck_lc_coste CHECK (precioUnitario > 0)
