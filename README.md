@@ -266,11 +266,11 @@
 
 ##### ·R.I.01. Información de Usuario
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del sistema quiero gestionar los perfiles de usuario, roles y datos de acceso de los usuarios para garantizar la seguridad de la información de cada uno de los usuarios y restringir las operaciones según el rol de cada empleado.
+&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del sistema quiero almacenar el nombre de usuario, el correo electrónico y la contraseña de cada usuario para poder identificarlo y asociarlo a su perfil de cliente, empleado o proveedor.
 
 [Prueba de aceptación positiva — PAP-01.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El administrador crea un nuevo usuario asignándole un rol y una contraseña segura; el sistema guarda el registro exitosamente y permite iniciar sesión con esos datos restringiendo las funciones de administración.
+&nbsp;&nbsp;&nbsp;&nbsp;El administrador registra un nuevo usuario con un nombre de usuario y un correo electrónico que no están registrados anteriormente, junto con una contraseña válida. El sistema guarda correctamente sus datos.
 
 [Prueba de aceptación negativa — PAN-01.1]
 
@@ -292,7 +292,7 @@
 
 ##### ·R.I.03. Información de Empleado
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los empleados quiero mantener actualizada la información personal, laboral y de turnos del personal del almacén para controlar la asignación de tareas y roles de cada uno de ellos y poder ver cual es el rendimiento de los trabajadores.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los empleados quiero almacenar el DNI, el rol, la fecha de ingreso, el turno y el almacén en el que trabaja cada empleado para poder organizar al personal de los distintos almacenes.
 
 [Prueba de aceptación positiva — PAP-03.1] 
 
@@ -305,11 +305,11 @@
 
 ##### ·R.I.04. Información de Producto
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario quiero registrar las características detalladas de cada artículo como por ejemplo: dimensiones, peso y precio; para identificar, ubicar y vender correctamente la mercancía disponible en el almacén.
+&nbsp;&nbsp;&nbsp;&nbsp;Como administrador del inventario quiero almacenar el código, nombre, descripción, peso, dimensiones y precio de cada producto, así como su categoría y proveedor, para identificar y organizar correctamente los productos del catálogo.
 
 [Prueba de aceptación positiva — PAP-04.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El gestor de inventario da de alta un producto introduciendo supeso, dimensiones y precio de venta, el sistema crea el registro completo y genera datos para guardar correctamente el producto.
+&nbsp;&nbsp;&nbsp;&nbsp;El gestor de inventario registra un nuevo producto indicando un código y un nombre que no existen previamente, un peso de 2 kg, un precio de 30 € y una categoría y un proveedor existentes. El sistema almacena correctamente el producto.
 
 [Prueba de aceptación negativa — PAN-04.1]
 
@@ -326,35 +326,32 @@
 
 [Prueba de aceptación negativa — PAN-05.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El administrador intenta eliminar una categoría que actualmente tiene productos activos vinculados. Esto provoca que el sistema impida la eliminación y advierta que debe reubicar o cambiar de categoría los productos primero.
+&nbsp;&nbsp;&nbsp;&nbsp;El administrador intenta eliminar una categoría que tiene productos asociados. El sistema rechaza la operación hasta que dichos productos sean eliminados o asignados a otra categoría.
 
 
 ##### ·R.I.06. Información de Almacén
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de almacenaje quiero gestionar las zonas, pasillos y ubicaciones físicas del almacén para optimizar las rutas de recogida y la distribución del espacio disponible para cada categoría de productos disponibles.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de almacenaje quiero almacenar el nombre, dirección, zona, pasillo y estantería de cada almacén para facilitar la localización de los productos almacenados.
 
 [Prueba de aceptación positiva — PAP-06.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El supervisor del almacén configura una nueva ubicación física indicando Zona A, Pasillo 3 y Estantería 2, el sistema registra la ubicación como disponible para almacenar mercancía.
-
+&nbsp;&nbsp;&nbsp;&nbsp;El responsable registra un almacén indicando su nombre, dirección, zona A, pasillo 3 y estantería 2. El sistema almacena correctamente los datos introducidos.
 
 [Prueba de aceptación negativa — PAN-06.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El supervisor intenta crear una ubicación asignando una estantería que ya existe exactamente igual en la misma zona, el sistema rechaza el registro por conflicto de duplicidad de espacios.
-
+&nbsp;&nbsp;&nbsp;&nbsp;El responsable intenta registrar un almacén indicando un número de pasillo igual a cero. El sistema rechaza el registro, ya que el número de pasillo debe ser mayor que cero.
 
 ##### ·R.I.07. Información de Stock
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como gestor de inventario quiero poder controlar en tiempo real la disponibilidad, las entradas, las ventas y la cantidad mínimos de cada prodcuto para evitar llegar a un stock nulo y planificar un reabastecimiento de los productos los cuales están llegando al mínimo de disponibilidad.
+&nbsp;&nbsp;&nbsp;&nbsp;Como gestor de inventario quiero conocer la cantidad disponible y la cantidad mínima de cada producto en cada almacén para controlar las existencias y planificar su reposición.
 
 [Prueba de aceptación positiva — PAP-07.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Un operario registra la entrada física de 50 unidades de un producto, el sistema actualiza automáticamente el stock actual sumando las unidades y desactivando la alerta de stock bajo.
+&nbsp;&nbsp;&nbsp;&nbsp;Un empleado registra la entrada de 50 unidades de un producto del que había 15 unidades disponibles en un almacén. El sistema actualiza el stock de dicho producto a 65 unidades.
 
 [Prueba de aceptación negativa — PAN-07.1] 
 
-&nbsp;&nbsp;&nbsp;&nbsp;Un operario intenta registrar la salida de 30 unidades de un producto cuando el stock disponible es de solo 10 unidades, el sistema bloquea la transacción por falta de existencias suficientes.
-
+&nbsp;&nbsp;&nbsp;&nbsp;Un empleado intenta vender 8 unidades de un producto del que quedan 10 unidades disponibles y cuya cantidad mínima es de 3 unidades. El sistema rechaza la operación, ya que quedarían menos unidades de las permitidas.
 
 ##### ·R.I.08. Información de Proveedor
 
@@ -371,7 +368,7 @@
 
 ##### ·R.I.09. Información de Pedido
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como administrador en los envíos de porductos a los clientes quiero registrar y hacer seguimiento del estado de los pedidos de venta (pendiente, en preparación, enviado, entregado) para cumplir con los plazos de entrega acordado previamente con el cliente a la hora de realizar el pedido.
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de los envíos quiero almacenar la fecha de realización, la fecha de envío, la dirección de entrega y el estado de cada pedido, así como el cliente que lo realiza y el empleado que lo gestiona, para poder hacer un seguimiento de los pedidos.
 
 [Prueba de aceptación positiva — PAP-09.1] 
 
@@ -379,8 +376,7 @@
 
 [Prueba de aceptación negativa — PAN-09.1]
 
-&nbsp;&nbsp;&nbsp;&nbsp;El especialista en envíos intenta marcar un pedido como "Entregado" sin haber seleccionado previamente un cliente ni productos asociados, el sistema rechaza la acción por estar incompleta la orden.
-
+&nbsp;&nbsp;&nbsp;&nbsp;El responsable intenta registrar un pedido cuya fecha de envío es anterior a la fecha de realización. El sistema rechaza la operación, ya que un pedido no puede enviarse antes de realizarse.
 
 ##### ·R.I.10. Información de Línea de Venta
 
@@ -397,7 +393,7 @@
 
 ##### ·R.I.11. Información de Línea de Compra
 
-&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de compras quiero registrar las cantidades específicas y los costes acordados para cada artículo de compra realizado por cada proveedor para verificar que la recepción de la mercancía ha sido correcta y actualizar los costes de los productos dsiponibles en el inventario. 
+&nbsp;&nbsp;&nbsp;&nbsp;Como responsable de compras quiero almacenar la fecha, el producto, la cantidad, el precio unitario y el número de lote cuando esté disponible, así como el proveedor, el empleado que gestiona la compra y el almacén de destino, para llevar un control de la mercancía recibida.
 
 [Prueba de aceptación positiva — PAP-11.1] 
 
@@ -405,7 +401,7 @@
 
 [Prueba de aceptación negativa — PAN-11.1] 
 
-&nbsp;&nbsp;&nbsp;&nbsp;El gestor de compras ingresa un coste unitario con letras en lugar de números, el sistema detecta un error de tipo de dato y no permite guardar la línea de compra.
+&nbsp;&nbsp;&nbsp;&nbsp;El responsable de compras intenta registrar una línea de compra con un precio unitario igual a cero. El sistema rechaza la operación, ya que el precio unitario debe ser mayor que cero.
 
 
 
