@@ -639,20 +639,22 @@ __R.N.F.08 Adaptabilidad__
 ## 7. Modelo relacional en 3FN
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
-  
+
 | Relación | Clave primaria | Atributos restantes (sin FK) | Claves foráneas | Claves alternativas |
 |---|---|---|---|---|
-| Productos | productoID | nombre, precio, peso, descripcion | categoriaID → Categorias(categoriaID), proveedorID → Proveedores(usuarioID) | - |
-| Categorias | categoriaID | nombreCategoria, descripcion | - | - |
-| Almacenes | almacenID | nombre, direccion, zona, pasillo | - | - |
-| Pedidos | pedidoID | fechaRealizacion, fechaEnvio, direccionEntrega, estado | clienteID → Clientes(usuarioID), empleadoID → Empleados(usuarioID) | - |
-| Usuarios | usuarioID | email, nombre, contraseña | - | email |
-| LineasCompra | lineaCompraID | cantidadProductos, precioUnitario | empleadoID → Empleados(usuarioID), almacenID → Almacenes(almacenID), productoID → Productos(productoID) | - |
-| Clientes | usuarioID | telefono | usuarioID → Usuarios(usuarioID) | - |
-| Empleados | usuarioID | rol, fechaIngreso | usuarioID → Usuarios(usuarioID), almacenID → Almacenes(almacenID) | - |
-| Proveedores | usuarioID | telefono | usuarioID → Usuarios(usuarioID) | - |
-| LineasVenta | pedidoID, productoID | cantidadProductos, precioUnitario | pedidoID → Pedidos(pedidoID), productoID → Productos(productoID), (productoID, almacenID) → Stock(productoID, almacenID) | - |
-| Stock | productoID, almacenID | cantidadMinima | productoID → Productos(productoID), almacenID → Almacenes(almacenID) | - |
+| usuarios | id | nombreUsuario, email, contrasena | - | nombreUsuario; email |
+| clientes | id | telefono, direccion, preferencias | usuarioId → usuarios(id) | usuarioId |
+| empleados | id | dni, rol, fechaIngreso, turno | usuarioId → usuarios(id), almacenId → almacenes(id) | usuarioId; dni |
+| proveedores | id | telefono, nif, plazoEntrega, condiciones | usuarioId → usuarios(id) | usuarioId |
+| categorias | id | nombre, descripcion | categoriaPadre → categorias(id) | nombre |
+| productos | id | codigo, nombre, descripcion, peso, dimensiones, precio | categoriaId → categorias(id), proveedorId → proveedores(id) | codigo; nombre |
+| almacenes | id | nombre, zona, pasillo, estanteria, direccionAlmacen | - | - |
+| stock | id | cantidadDisponible, cantidadMinima | productoId → productos(id), almacenId → almacenes(id) | (productoId, almacenId) |
+| pedidos | id | fechaRealizacion, fechaEnvio, direccionEntrega, estado | clienteId → clientes(id), empleadoId → empleados(id) | - |
+| lineascompra | id | fecha, numeroLote, cantidad, precioUnitario | productoId → productos(id), empleadoId → empleados(id), almacenId → almacenes(id) | - |
+| lineasventa | id | cantidad, precioUnitario | pedidoId → pedidos(id), (productoId, almacenId) → stock(productoId, almacenId) | (pedidoId, productoId, almacenId) |
+
+Las claves alternativas separadas por punto y coma son independientes, mientras que las que aparecen entre paréntesis forman una única clave alternativa compuesta.
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
