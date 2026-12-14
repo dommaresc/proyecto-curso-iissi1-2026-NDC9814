@@ -555,7 +555,8 @@ __R.N.F.08 Adaptabilidad__
 ### 5.1. Diagramas de clases UML
 <br><br>
 <p align="center">
-<img width="1584" height="852" alt="Captura de pantalla 2026-12-04 191505" src="https://github.com/user-attachments/assets/e36ed8a9-7040-4281-96e6-883afbce8d37" />
+<img width="1443" height="878" alt="Captura de pantalla 2026-12-14 180002" src="https://github.com/user-attachments/assets/1909d4f5-e9dc-487b-b2d1-04198b7b2782" />
+
 </p>
 <br><br>
 
@@ -570,7 +571,8 @@ __R.N.F.08 Adaptabilidad__
   &nbsp;&nbsp;&nbsp;&nbsp; Un cliente registrado (José López) desea realiza un pedido de compra de 2 unidades del producto "Taladro" (PROD-101). El sistema comprueba mediante las reglas de negocio que haya stock suficiente en el inventario (hay 10 unidades disponibles). Al validarse correctamente, el sistema crea el objeto "Pedido", genera su "Línea de venta" correspondiente, vincula al cliente y al empleado encargado de procesarlo, y descuenta automáticamente las unidades del "Stock", dejando el pedido en estado "pendiente".
 
   ## 1.2 Diagrama UML
-<img width="940" height="803" alt="Captura de pantalla 2026-12-04 191437" src="https://github.com/user-attachments/assets/0d75615d-38c1-4e3f-97e6-b943a2c71852" />
+<img width="826" height="931" alt="Captura de pantalla 2026-12-14 182620" src="https://github.com/user-attachments/assets/c831796d-a6d3-48ee-9f6d-1cad4ee2190d" />
+
 
 
 
@@ -582,7 +584,8 @@ __R.N.F.08 Adaptabilidad__
   &nbsp;&nbsp;&nbsp;&nbsp; Un camión de un proveedor habitual (Ferretería Manolo S.L.) llega al almacén central. El encargado de almacén (Carlos Gómez) registra la entrada de 50 nuevas del producto "Martillo" (PROD-202). El sistema crea una nueva "Línea de Compra" con el coste acordado, localiza el "Almacén" y actualiza "Stock" sumando las nuevas unidades al inventario físico disponible para que los operarios puedan volver a comerciazarlas.
 
   ## 2.2 Diagrama UML
-<img width="991" height="886" alt="Captura de pantalla 2026-12-04 191421" src="https://github.com/user-attachments/assets/81ee65a2-0aca-4fbc-855d-861eeaf82539" />
+<img width="730" height="932" alt="Captura de pantalla 2026-12-14 181615" src="https://github.com/user-attachments/assets/7d62976a-136d-4520-83af-3f742c4679a9" />
+
 
 
 
