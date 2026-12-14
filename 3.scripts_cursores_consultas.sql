@@ -58,8 +58,3 @@ FROM pedidos
 GROUP BY clienteId
 HAVING COUNT(*) > 1
 ORDER BY numeroPedidos DESC;
-
-    SELECT total;
-END //
-
-DELIMITER ;
